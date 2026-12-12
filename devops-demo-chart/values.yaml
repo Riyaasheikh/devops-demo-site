@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: devops-demo
-  tag: v1
+  tag: 1f5f8f5
   pullPolicy: IfNotPresent
 
 containerPort: 80
