@@ -1,0 +1,54 @@
+
+name: Website CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  website-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Check CSS File
+        run: test -f style.css
+
+      - name: Check JavaScript File
+        run: test -f script.js
+
+      - name: Validate HTML Structure
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          grep -qi "<head" index.html
+          grep -qi "<body" index.html
+
+      - name: Verify Website Files
+        run: |
+          echo "Website files:"
+          ls -lh index.html style.css script.js
+
+      - name: Package Website
+        run: |
+          mkdir website-build
+          cp index.html style.css script.js website-build/
+
+      - name: Upload Website Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: devops-demo-website
+          path: website-build/
+          retention-days: 7
